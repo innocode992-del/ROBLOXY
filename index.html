@@ -51,6 +51,10 @@
     box-shadow:0 5px 18px rgba(0,0,0,.25); backdrop-filter:blur(7px); touch-action:none;
   }
   #jump:active { transform:scale(.94); background:rgba(24,38,49,.88); }
+  #chaseRunButton{display:none;position:fixed;right:116px;bottom:48px;z-index:6;width:86px;height:56px;border:2px solid rgba(255,255,255,.84);border-radius:16px;color:#fff;font-size:14px;font-weight:1000;letter-spacing:1px;background:linear-gradient(145deg,#ffb347,#e66d24);box-shadow:0 5px 18px rgba(0,0,0,.28);touch-action:none;user-select:none;-webkit-user-select:none}
+  #chaseRunButton:active{transform:scale(.94);background:linear-gradient(145deg,#ffd078,#cf571c)}
+  @media (pointer:coarse),(max-width:760px){#gameShell.chase-mode #chaseRunButton{display:block}}
+
   #mobileTip {
     display:none; position:fixed; right:14px; top:14px; z-index:4;
     color:#fff; font-size:11px; line-height:1.55; text-align:right;
@@ -257,6 +261,9 @@ button { cursor:pointer; }
 
 #parkourHud{display:none;position:absolute;z-index:7;top:58px;left:50%;transform:translateX(-50%);min-width:190px;padding:9px 14px;border:1px solid rgba(255,255,255,.28);border-radius:13px;background:rgba(16,20,36,.72);color:white;text-align:center;font-size:12px;font-weight:900;line-height:1.6;backdrop-filter:blur(9px);pointer-events:none;text-shadow:0 1px 4px #111}
 #parkourHud strong{color:#ffd56b;font-size:14px}
+#chaseHud{display:none;position:absolute;z-index:7;top:58px;left:50%;transform:translateX(-50%);max-width:min(92vw,560px);padding:9px 14px;border:1px solid rgba(255,255,255,.28);border-radius:13px;background:rgba(16,20,36,.78);color:#fff;text-align:center;font-size:12px;font-weight:900;line-height:1.6;backdrop-filter:blur(9px);pointer-events:none;text-shadow:0 1px 4px #111}
+@media(max-width:760px){#chaseHud{top:58px;padding:7px 10px;font-size:10px}}
+
 @media(max-width:760px){.world-grid{grid-template-columns:1fr}.parkour-world-art{min-height:210px}#parkourHud{top:58px;min-width:160px;padding:7px 10px;font-size:10px}}
 
 .world-details h3 {margin:0;font-size:21px}.world-details p{color:#8fa8c5;margin:7px 0 0;font-size:12px;}
@@ -271,10 +278,9 @@ button { cursor:pointer; }
 #gameBack { display:none; border:1px solid rgba(255,255,255,.32);border-radius:11px;color:#fff;background:rgba(4,17,34,.62);backdrop-filter:blur(10px);padding:10px 14px;font-weight:850; }
 #gameTopbar { direction:ltr; }
 #gameTopbar .game-brand { direction:rtl; }
-#robloxMenuButton { width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.68);border-radius:10px;background:linear-gradient(145deg,#25a9ff,#0875e6 70%,#0753bd);box-shadow:0 4px 15px rgba(0,47,126,.34),inset 0 1px 2px rgba(255,255,255,.35);padding:0;cursor:pointer; }
+#robloxMenuButton { width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(255,255,255,.78);border-radius:10px;background:#345dff;box-shadow:0 4px 15px rgba(0,47,126,.38),0 0 0 2px rgba(255,255,255,.08);padding:0;cursor:pointer;touch-action:manipulation; }
 #robloxMenuButton:active { transform:scale(.94); }
-#robloxMenuButton .roblox-mark { width:23px;height:23px;display:block;position:relative;transform:rotate(18deg);border:4px solid #fff;border-radius:2px; }
-#robloxMenuButton .roblox-mark::after { content:"";position:absolute;width:6px;height:6px;left:5px;top:5px;background:#1687f3;border:1px solid rgba(255,255,255,.82); }
+#robloxMenuButton img { display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none;user-select:none;-webkit-user-drag:none; }
 #robloxMenuOverlay { display:none;position:fixed;inset:0;z-index:260;place-items:center;padding:18px;background:rgba(3,8,18,.58);backdrop-filter:blur(8px); }
 #robloxMenuOverlay.open { display:grid; }
 .roblox-menu-card { width:min(420px,94vw);max-height:min(78vh,620px);overflow:auto;border:1px solid rgba(120,190,255,.34);border-radius:20px;background:linear-gradient(155deg,#112c4c,#081629 72%);box-shadow:0 25px 80px rgba(0,0,0,.48);padding:18px;color:#f4f8ff;direction:rtl; }
@@ -648,6 +654,15 @@ button, input, select { font-family:Arial,Helvetica,sans-serif; }
 .tower { position:absolute; bottom:16%; width:16%; background:linear-gradient(90deg,#6e82a1,#d4e4ed 55%,#7183a0); border:2px solid rgba(255,255,255,.5); }
 .t1 { left:8%; height:42%; }.t2 { left:29%; height:60%; width:19%; }.t3 { right:26%; height:49%; width:18%; }.t4 { right:7%; height:35%; }
 .art-avatar { background:radial-gradient(circle at 50% 40%,#a7a4ff,#6657b9 48%,#25234f 100%); }
+.art-chase { background:linear-gradient(145deg,#18243b 0%,#374b65 53%,#d99b69 54%,#9b644b 100%); }
+.art-chase:before,.art-chase:after { content:"";position:absolute;top:0;bottom:43%;width:16%;background:linear-gradient(90deg,#d8d7d0,#858c99);border:2px solid rgba(255,255,255,.25); }
+.art-chase:before{left:0}.art-chase:after{right:0}
+.chase-window{position:absolute;left:13%;top:12%;width:22%;height:29%;border:5px solid #ead8b8;background:linear-gradient(135deg,#91d5ef,#426a9e);box-shadow:0 0 18px rgba(131,214,255,.35)}
+.chase-bed{position:absolute;left:12%;bottom:20%;width:39%;height:24%;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#f5e9da 0 30%,#4f93d4 31% 100%);border:5px solid #76503c;box-shadow:0 8px 0 #4a3026}
+.chase-stairs{position:absolute;right:9%;bottom:18%;width:28%;height:40%;background:repeating-linear-gradient(0deg,#bd865d 0 13%,#694633 14% 18%);clip-path:polygon(0 100%,100% 100%,100% 0,78% 0,78% 20%,58% 20%,58% 40%,38% 40%,38% 60%,18% 60%,18% 80%,0 80%);filter:drop-shadow(3px 5px 0 rgba(0,0,0,.35))}
+.chase-runner{position:absolute;right:37%;top:20%;width:12%;height:32%;border-radius:30% 30% 10% 10%;background:linear-gradient(#d6ae8d 0 27%,#242b3b 28% 77%,#111827 78%);box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+.chase-runner:before{content:"";position:absolute;top:-22%;left:13%;width:74%;aspect-ratio:1;border-radius:4px;background:#d6ae8d;box-shadow:inset 0 -5px #8b6756}
+
 .avatar-orbit { position:absolute; border:3px solid rgba(255,255,255,.25); border-radius:50%; width:56%; height:90%; top:3%; left:22%; transform:rotate(32deg); }
 .o2 { transform:rotate(-32deg); }
 .avatar-shape { position:absolute; left:39%; top:23%; width:22%; height:55%; border-radius:38% 38% 18% 18%; background:linear-gradient(#f4cba5 0 28%,#2b2c49 29% 100%); box-shadow:0 0 0 10px rgba(255,255,255,.08); }
@@ -818,6 +833,32 @@ button, input, select { font-family:Arial,Helvetica,sans-serif; }
   }
 </style>
 
+
+<style>
+#mapDetailsOverlay{position:fixed;inset:0;z-index:10000;background:rgba(10,16,28,.72);display:none;align-items:center;justify-content:center;padding:18px}
+#mapDetailsOverlay.open{display:flex}
+#mapDetailsCard{width:min(980px,96vw);max-height:92vh;overflow:auto;background:#fff;color:#191b20;border-radius:12px;box-shadow:0 24px 80px #0007;font-family:Arial,sans-serif;direction:ltr}
+#mapDetailsHero{height:clamp(190px,32vw,360px);background:linear-gradient(145deg,#65c6ee,#087e9d 55%,#073b58);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+#mapDetailsHero:before{content:"";position:absolute;width:58%;height:44%;bottom:10%;left:21%;background:linear-gradient(135deg,#d9e8e8,#8da8ad);transform:skewY(-12deg);border:8px solid #fff8;box-shadow:0 20px 30px #0028}
+#mapDetailsHero span{position:relative;color:white;font-size:clamp(24px,5vw,48px);font-weight:900;text-shadow:0 3px 12px #0039;letter-spacing:1px}
+#mapDetailsMain{padding:22px 26px}
+#mapDetailsTop{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}
+#mapDetailsTitle{font-size:30px;font-weight:800;margin:0 0 8px}
+#mapDetailsBy{color:#60646d;margin:0}
+#mapDetailsPlay{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.map-play-btn{border:0;border-radius:8px;padding:14px 26px;font-size:17px;font-weight:800;color:#fff;cursor:pointer}
+#mapOnlineBtn{background:#315efb;opacity:.55;cursor:not-allowed}
+#mapOfflineBtn{background:#19a85a}
+#mapDetailsActions{display:flex;gap:24px;align-items:center;margin-top:20px;color:#444}
+.map-detail-action{border:0;background:transparent;color:inherit;cursor:pointer;font-size:15px;display:flex;gap:7px;align-items:center}
+#mapDetailsTabs{display:flex;margin-top:22px;background:#f4f4f4;border-radius:5px;overflow:hidden}
+#mapDetailsTabs button{flex:1;padding:13px;border:0;background:transparent;font-size:16px;font-weight:700;cursor:pointer;color:#292929}
+#mapDetailsTabs button.active{border-bottom:4px solid #242424}
+#mapDetailsAbout{padding:16px 0;color:#333}
+#mapDetailsClose{border:0;background:#f1f2f4;border-radius:50%;width:38px;height:38px;font-size:22px;cursor:pointer}
+@media(max-width:600px){#mapDetailsMain{padding:16px}#mapDetailsTitle{font-size:24px}.map-play-btn{flex:1}}
+</style>
+
 </head>
 <body>
 <div id="robloxyIntroSplash" role="status" aria-label="ROBLOXY" aria-live="polite">
@@ -948,16 +989,20 @@ button, input, select { font-family:Arial,Helvetica,sans-serif; }
     <div class="section-heading"><h2>Recommended For You</h2><button class="section-more" type="button" data-go="world" aria-label="See more">•••</button></div>
     <div class="experience-grid">
       <article class="experience-card">
-        <button class="experience-cover" type="button" data-go="world" aria-label="Play Robloxy World"><div class="experience-art art-world"><i class="sun"></i><i class="block b1"></i><i class="block b2"></i><i class="block b3"></i><i class="block b4"></i><i class="block b5"></i><span class="art-label">ROBLOXY WORLD</span></div></button>
+        <button class="experience-cover" type="button" data-map="walk" aria-label="Open Robloxy World details"><div class="experience-art art-world"><i class="sun"></i><i class="block b1"></i><i class="block b2"></i><i class="block b3"></i><i class="block b4"></i><i class="block b5"></i><span class="art-label">ROBLOXY WORLD</span></div></button>
         <div class="experience-info"><strong>Robloxy World</strong><small>Explore • Adventure</small></div>
       </article>
       <article class="experience-card">
-        <button class="experience-cover" type="button" data-go="world" aria-label="Play Infinite Parkour"><div class="experience-art art-parkour"><i class="lava"></i><i class="park-block pb1"></i><i class="park-block pb2"></i><i class="park-block pb3"></i><i class="park-block pb4"></i><span class="art-label">INFINITE PARKOUR</span></div></button>
+        <button class="experience-cover" type="button" data-map="parkour" aria-label="Open Infinite Parkour details"><div class="experience-art art-parkour"><i class="lava"></i><i class="park-block pb1"></i><i class="park-block pb2"></i><i class="park-block pb3"></i><i class="park-block pb4"></i><span class="art-label">INFINITE PARKOUR</span></div></button>
         <div class="experience-info"><strong>Infinite Parkour</strong><small>Challenge • Obby</small></div>
       </article>
       <article class="experience-card">
-        <button class="experience-cover" type="button" data-go="world" aria-label="Play Player City"><div class="experience-art art-city"><i class="city-sun"></i><i class="tower t1"></i><i class="tower t2"></i><i class="tower t3"></i><i class="tower t4"></i><span class="art-label">PLAYER CITY</span></div></button>
+        <button class="experience-cover" type="button" data-map="crowd" aria-label="Open Player City details"><div class="experience-art art-city"><i class="city-sun"></i><i class="tower t1"></i><i class="tower t2"></i><i class="tower t3"></i><i class="tower t4"></i><span class="art-label">PLAYER CITY</span></div></button>
         <div class="experience-info"><strong>Player City</strong><small>Social • Explore</small></div>
+      </article>
+      <article class="experience-card">
+        <button class="experience-cover" type="button" data-map="chase" aria-label="Open Room Chase details"><div class="experience-art art-chase"><i class="chase-window"></i><i class="chase-bed"></i><i class="chase-stairs"></i><i class="chase-runner"></i><span class="art-label">ROOM CHASE</span></div></button>
+        <div class="experience-info"><strong>Room Chase</strong><small>Run • Jump • Escape</small></div>
       </article>
       <article class="experience-card">
         <button class="experience-cover" type="button" data-go="avatar" aria-label="Open Avatar Studio"><div class="experience-art art-avatar"><i class="avatar-orbit o1"></i><i class="avatar-orbit o2"></i><i class="avatar-shape"></i><span class="art-label">AVATAR STUDIO</span></div></button>
@@ -965,12 +1010,12 @@ button, input, select { font-family:Arial,Helvetica,sans-serif; }
       </article>
     </div>
   </section>
-  <section class="recommend-section lower-recommend">
+  <section class="recommend-section lower-recommend" style="display:none">
     <div class="section-heading"><h2>Games you're missing</h2><span class="section-subtitle">More to explore on Robloxy</span></div>
     <div class="quick-grid">
       <button class="quick-card" type="button" data-go="friends"><span class="quick-icon friends-icon">♧</span><span><strong>Find Friends</strong><small>See the community preview</small></span><b>›</b></button>
       <button class="quick-card" type="button" data-go="avatar"><span class="quick-icon avatar-icon">♟</span><span><strong>Build Your Avatar</strong><small>Pick from your character collection</small></span><b>›</b></button>
-      <button class="quick-card" type="button" data-go="world"><span class="quick-icon world-icon">▦</span><span><strong>Explore Worlds</strong><small>Choose a map and start playing</small></span><b>›</b></button>
+      <button class="quick-card" type="button" data-map="walk"><span class="quick-icon world-icon">▦</span><span><strong>Explore Worlds</strong><small>Choose a map and start playing</small></span><b>›</b></button>
     </div>
   </section>
 </section>
@@ -1085,11 +1130,40 @@ button, input, select { font-family:Arial,Helvetica,sans-serif; }
   <div class="toast" id="appToast" role="status" aria-live="polite"></div>
 </div>
 
+
+<div id="mapDetailsOverlay" role="dialog" aria-modal="true" aria-labelledby="mapDetailsTitle">
+  <div id="mapDetailsCard">
+    <div id="mapDetailsHero"><span id="mapDetailsHeroName">ROBLOXY WORLD</span></div>
+    <div id="mapDetailsMain">
+      <div id="mapDetailsTop">
+        <div><h2 id="mapDetailsTitle">Robloxy World</h2><p id="mapDetailsBy">By Robloxy · Maturity: Minimal</p></div>
+        <button id="mapDetailsClose" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="mapDetailsPlay">
+        <button class="map-play-btn" id="mapOnlineBtn" type="button" disabled>▶ Play Online</button>
+        <button class="map-play-btn" id="mapOfflineBtn" type="button">▶ Play Offline</button>
+      </div>
+      <div id="mapDetailsActions">
+        <button class="map-detail-action" id="mapFavoriteBtn" type="button">☆ Favorite</button>
+        <button class="map-detail-action" id="mapNotifyBtn" type="button">♧ Notify</button>
+        <button class="map-detail-action" id="mapLikeBtn" type="button">👍 <span id="mapLikeCount">180K+</span></button>
+        <button class="map-detail-action" id="mapDislikeBtn" type="button">👎 <span id="mapDislikeCount">33K+</span></button>
+      </div>
+      <div id="mapDetailsTabs">
+        <button class="active" type="button" data-detail-tab="About">About</button>
+        <button type="button" data-detail-tab="Store">Store</button>
+        <button type="button" data-detail-tab="Servers">Servers</button>
+      </div>
+      <div id="mapDetailsAbout"><h3>Events</h3><p id="mapDetailsDescription">Explore the world and start your adventure.</p></div>
+    </div>
+  </div>
+</div>
+
 <div id="gameShell" aria-label="عالم اللعب">
   <canvas id="game" tabindex="0" aria-label="شخصية Robloxy"></canvas>
   <div id="loading">جاري تحميل شخصيات Robloxy...</div>
   <div id="error"></div>
-  <div id="gameTopbar"><button id="robloxMenuButton" type="button" aria-label="قائمة Roblox" title="القائمة"><span class="roblox-mark" aria-hidden="true"></span></button><div class="game-brand" id="gameBrand">ROBLOXY · عالم المشي</div><button id="gameBack" type="button">← العودة للقائمة</button></div>
+  <div id="gameTopbar"><button id="robloxMenuButton" type="button" aria-label="فتح قائمة اللعبة" aria-haspopup="dialog" aria-controls="robloxMenuOverlay" aria-expanded="false" title="قائمة اللعبة"><img src="data:image/webp;base64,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" alt="" draggable="false"></button><div class="game-brand" id="gameBrand">ROBLOXY · عالم المشي</div><button id="gameBack" type="button">← العودة للقائمة</button></div>
   <div id="robloxMenuOverlay" role="dialog" aria-modal="true" aria-label="قائمة اللعبة">
     <section class="roblox-menu-card">
       <div class="roblox-menu-head"><strong>قائمة Roblox</strong><button class="roblox-menu-close" id="robloxMenuClose" type="button" aria-label="إغلاق">×</button></div>
@@ -1100,10 +1174,12 @@ button, input, select { font-family:Arial,Helvetica,sans-serif; }
     </section>
   </div>
   <div id="parkourHud" aria-live="polite">المرحلة <strong>1</strong> · العملات 0</div>
+  <div id="chaseHud" aria-live="polite">مطاردة الغرفة · اهرب من المطارد ووصل لباب الخروج الأخضر · Shift للجري · Space للقفز</div>
   <div id="hint">W A S D أو الأسهم للحركة · Space للقفز · Shift للجري · اسحب بالماوس لتدوير الكاميرا · عجلة الماوس للتقريب</div>
   <div id="mobileTip">حرّك الدائرة للمشي والجري<br>اسحب الشاشة لتدوير الكاميرا · إصبعان للتقريب</div>
   <div id="joystick" aria-label="عصا الحركة الافتراضية" role="application"><div class="joy-ring"></div><div class="joy-thumb" id="joyThumb"></div></div>
   <button id="jump" type="button" aria-label="قفز"><span class="jump-arrow" aria-hidden="true">↑</span></button>
+  <button id="chaseRunButton" type="button" aria-label="جري سريع">RUN</button>
 </div>
 <script>
 const ROBLOXY_STORAGE_KEY = 'robloxy_local_accounts_v1';
@@ -1230,7 +1306,7 @@ function switchPage(page) {
     if ($('profileHandle')) $('profileHandle').textContent=currentAccount.username.replace(/\s+/g,'').toLowerCase();
   }
 }
-document.querySelectorAll('[data-view]').forEach(btn => btn.addEventListener('click', () => switchPage(btn.dataset.view)));
+document.querySelectorAll('[data-view]').forEach(btn => btn.addEventListener('click', () => switchPage(btn.dataset.view === 'world' ? 'home' : btn.dataset.view)));
 document.querySelectorAll('[data-go]').forEach(btn => btn.addEventListener('click', () => switchPage(btn.dataset.go)));
 
 // Robloxy home UI controls (local preview only).
@@ -1321,11 +1397,13 @@ $('playCrowdButton').addEventListener('click', () => openGame('crowd'));
 function openGame(mapName = 'walk') {
   if (!currentAccount) return;
   setRobloxMenu(false);
-  const selectedMap = ['walk','parkour','crowd'].includes(mapName) ? mapName : 'walk';
+  const selectedMap = ['walk','parkour','crowd','chase'].includes(mapName) ? mapName : 'walk';
   window.__robloxyActiveMap = selectedMap;
   window.dispatchEvent(new CustomEvent('robloxy-map-change', { detail: { map: selectedMap } }));
-  $('gameBrand').textContent = selectedMap === 'parkour' ? 'ROBLOXY · PARKOUR لا نهائي' : selectedMap === 'crowd' ? 'ROBLOXY · مدينة اللاعبين' : 'ROBLOXY · عالم المشي';
+  $('gameBrand').textContent = selectedMap === 'parkour' ? 'ROBLOXY · PARKOUR لا نهائي' : selectedMap === 'crowd' ? 'ROBLOXY · مدينة اللاعبين' : selectedMap === 'chase' ? 'ROBLOXY · ROOM CHASE' : 'ROBLOXY · عالم المشي';
   $('parkourHud').style.display = selectedMap === 'parkour' ? 'block' : 'none';
+  $('chaseHud').style.display = selectedMap === 'chase' ? 'block' : 'none';
+  gameShell.classList.toggle('chase-mode', selectedMap === 'chase');
   appShell.style.display='none'; gameShell.style.display='block'; document.body.classList.add('playing');
   window.dispatchEvent(new Event('resize'));
   if (window.__gameReady) $('loading').style.display='none';
@@ -1340,6 +1418,55 @@ function closeGame() {
   window.dispatchEvent(new Event('blur'));
 }
 $('gameBack').addEventListener('click', closeGame);
+
+// Home game cards open the Roblox-style experience details first.
+const robloxyMapInfo = {
+  walk: {title:'Robloxy World', hero:'ROBLOXY WORLD', description:'Explore freely, discover the world, and start your adventure.'},
+  parkour: {title:'Infinite Parkour', hero:'INFINITE PARKOUR', description:'Jump across platforms, climb the red stairs, and avoid the lava.'},
+  crowd: {title:'Player City', hero:'PLAYER CITY', description:'Explore the city and meet the players around you.'},
+  chase: {title:'Room Chase', hero:'ROOM CHASE', description:'Run through a small bedroom, jump over beds and obstacles, use the stairs, and escape the chaser through the glowing green exit.'}
+};
+let robloxySelectedMap = 'walk';
+function openMapDetails(map) {
+  robloxySelectedMap = robloxyMapInfo[map] ? map : 'walk';
+  const info = robloxyMapInfo[robloxySelectedMap];
+  $('mapDetailsTitle').textContent = info.title;
+  $('mapDetailsHeroName').textContent = info.hero;
+  $('mapDetailsDescription').textContent = info.description;
+  $('mapDetailsOverlay').classList.add('open');
+}
+function closeMapDetails() { $('mapDetailsOverlay').classList.remove('open'); }
+document.querySelectorAll('[data-map]').forEach(button => {
+  button.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    switchPage('home');
+    openMapDetails(button.dataset.map);
+  });
+});
+$('mapDetailsClose').addEventListener('click', closeMapDetails);
+$('mapDetailsOverlay').addEventListener('click', event => {
+  if (event.target === $('mapDetailsOverlay')) closeMapDetails();
+});
+$('mapOfflineBtn').addEventListener('click', () => {
+  const selected = robloxySelectedMap;
+  closeMapDetails();
+  openGame(selected);
+});
+$('mapFavoriteBtn').addEventListener('click', () => showToast('Added to Favorites.'));
+$('mapNotifyBtn').addEventListener('click', () => showToast('Notifications enabled for this experience.'));
+$('mapLikeBtn').addEventListener('click', () => showToast('Thanks for your Like!'));
+$('mapDislikeBtn').addEventListener('click', () => showToast('Feedback received.'));
+document.querySelectorAll('[data-detail-tab]').forEach(button => button.addEventListener('click', () => {
+  document.querySelectorAll('[data-detail-tab]').forEach(tab => tab.classList.toggle('active', tab === button));
+  const tab = button.dataset.detailTab;
+  $('mapDetailsAbout').innerHTML = tab === 'About'
+    ? '<h3>Events</h3><p id="mapDetailsDescription">' + robloxyMapInfo[robloxySelectedMap].description + '</p>'
+    : tab === 'Store'
+      ? '<h3>Store</h3><p>Items for this experience will appear here.</p>'
+      : '<h3>Servers</h3><p>Online servers are not available yet. Play Offline is ready.</p>';
+}));
+
 const robloxMenuOverlay = $('robloxMenuOverlay');
 function renderRobloxPlayerList() {
   const list = $('robloxPlayersList');
@@ -1370,6 +1497,7 @@ function renderRobloxPlayerList() {
 }
 function setRobloxMenu(open) {
   window.__robloxyMenuOpen = !!open;
+  $('robloxMenuButton')?.setAttribute('aria-expanded', open ? 'true' : 'false');
   robloxMenuOverlay?.classList.toggle('open', !!open);
   if (open) {
     renderRobloxPlayerList();
@@ -1645,6 +1773,17 @@ const parkourWorld = new THREE.Group();
 parkourWorld.name = 'RobloxyInfiniteParkour';
 parkourWorld.visible = false;
 scene.add(parkourWorld);
+let roomChaseCreated = false;
+const roomChaseWorld = new THREE.Group();
+roomChaseWorld.name = 'RobloxyRoomChase';
+roomChaseWorld.visible = false;
+scene.add(roomChaseWorld);
+const roomChaseSurfaces = [{ x:0, z:0, halfX:18, halfZ:18, top:0, kind:'floor' }];
+const roomChaseSolids = [];
+let roomChaseChaser = null;
+let roomChaseElapsed = 0;
+let roomChaseCaught = 0;
+let roomChaseEscapes = 0;
 const parkourPlatforms = [];
 const parkourSegments = [];
 const parkourCoins = [];
@@ -2448,10 +2587,284 @@ function createCrowdCityMap() {
   addBox(0.55,8,0.55,-8,4,-39,mat('#42546b')); addBox(0.55,8,0.55,8,4,-39,mat('#42546b'));
 }
 
+function createRoomChaseMap() {
+  if (roomChaseCreated) return;
+  roomChaseCreated = true;
+  const mat = (color, roughness = 0.82, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
+  const wallMat = mat(0xc9d7e8);
+  const wallAccent = mat(0x7892b0);
+  const woodMat = mat(0x80563b);
+  const darkWood = mat(0x4f3528);
+  const addBox = (w,h,d,x,y,z,material,parent=roomChaseWorld,cast=true) => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), material);
+    mesh.position.set(x,y,z); mesh.castShadow = cast; mesh.receiveShadow = true; parent.add(mesh); return mesh;
+  };
+
+  // A small square bedroom with a warm plank floor.
+  const floorCanvas = document.createElement('canvas');
+  floorCanvas.width = 512; floorCanvas.height = 512;
+  const fctx = floorCanvas.getContext('2d');
+  fctx.fillStyle = '#a97955'; fctx.fillRect(0,0,512,512);
+  for (let row=0; row<16; row++) {
+    const y=row*32;
+    fctx.fillStyle = row%2 ? '#b98660' : '#a97853'; fctx.fillRect(0,y,512,30);
+    fctx.fillStyle = 'rgba(47,27,17,.32)'; fctx.fillRect(0,y+30,512,2);
+    for (let col=0; col<4; col++) {
+      const x=col*128+((row%2)*64);
+      fctx.fillStyle='rgba(255,224,185,.12)'; fctx.fillRect(x+9,y+5,84,2);
+      fctx.fillStyle='rgba(67,39,25,.18)'; fctx.fillRect(x+105,y+4,1,23);
+      fctx.beginPath(); fctx.ellipse(x+32,y+16,17,2,0,0,Math.PI*2); fctx.fillStyle='rgba(71,40,25,.12)'; fctx.fill();
+    }
+  }
+  const floorTexture = new THREE.CanvasTexture(floorCanvas);
+  floorTexture.colorSpace = THREE.SRGBColorSpace;
+  floorTexture.wrapS = floorTexture.wrapT = THREE.RepeatWrapping;
+  floorTexture.repeat.set(3,3);
+  const roomFloor = new THREE.Mesh(new THREE.PlaneGeometry(34,34), new THREE.MeshStandardMaterial({ map:floorTexture, roughness:0.9 }));
+  roomFloor.rotation.x=-Math.PI/2; roomFloor.position.y=-0.035; roomFloor.receiveShadow=true; roomChaseWorld.add(roomFloor);
+
+  // Four walls. The front wall has a clear opening for the green exit door.
+  addBox(34.5,8.2,0.65,0,4.05,-17.1,wallMat);
+  addBox(0.65,8.2,34.5,-17.1,4.05,0,wallMat);
+  addBox(0.65,8.2,34.5,17.1,4.05,0,wallMat);
+  addBox(12.7,8.2,0.65,-10.85,4.05,17.1,wallMat);
+  addBox(12.7,8.2,0.65,10.85,4.05,17.1,wallMat);
+  addBox(5.0,3.0,0.65,0,6.75,17.1,wallMat);
+  // Wall trim and color panels make the room feel like a real small bedroom.
+  for (const z of [-15.8,15.8]) {
+    addBox(33.2,0.24,0.13,0,0.28,z,wallAccent);
+    addBox(33.2,0.18,0.13,0,6.8,z,wallAccent);
+  }
+  for (const x of [-15.8,15.8]) {
+    addBox(0.13,0.24,33.2,x,0.28,0,wallAccent);
+    addBox(0.13,0.18,33.2,x,6.8,0,wallAccent);
+  }
+  // A blue window on the rear wall.
+  const windowFrame = mat(0xead8b6);
+  const windowGlass = new THREE.MeshStandardMaterial({ color:0x83c9ed, emissive:0x1e496c, emissiveIntensity:0.28, roughness:0.28, metalness:0.05 });
+  addBox(5.0,3.0,0.2,-7.0,4.7,-16.68,windowFrame);
+  addBox(4.45,2.48,0.12,-7.0,4.7,-16.52,windowGlass);
+  addBox(0.12,2.5,0.14,-7.0,4.7,-16.40,windowFrame);
+  addBox(4.5,0.12,0.14,-7.0,4.7,-16.40,windowFrame);
+  // A couple of wall pictures and room lights.
+  const pictureMat = mat(0xf3e5c7);
+  const pictureInner = mat(0x4a8a9f);
+  addBox(2.1,1.7,0.12,7.2,5.1,-16.65,pictureMat);
+  addBox(1.65,1.25,0.05,7.2,5.1,-16.55,pictureInner);
+  for (const x of [-8,0,8]) {
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.34,16,12), new THREE.MeshStandardMaterial({ color:0xffe8ac, emissive:0xffc66e, emissiveIntensity:0.75 }));
+    lamp.position.set(x,7.35,0); roomChaseWorld.add(lamp);
+    const light = new THREE.PointLight(0xffd59b, 36, 18, 2); light.position.set(x,6.9,0); roomChaseWorld.add(light);
+  }
+
+  // Exit portal and its clear green frame.
+  const exitGreen = new THREE.MeshStandardMaterial({ color:0x38ef91, emissive:0x10c96c, emissiveIntensity:1.05, roughness:0.28 });
+  const exitDark = new THREE.MeshStandardMaterial({ color:0x0b3028, emissive:0x0b7a4f, emissiveIntensity:0.45, transparent:true, opacity:0.58, side:THREE.DoubleSide });
+  addBox(0.34,5.4,0.42,-2.35,2.7,16.65,exitGreen);
+  addBox(0.34,5.4,0.42,2.35,2.7,16.65,exitGreen);
+  addBox(5.0,0.34,0.42,0,5.4,16.65,exitGreen);
+  const portal = new THREE.Mesh(new THREE.PlaneGeometry(4.2,4.9),exitDark);
+  portal.position.set(0,2.48,16.56); roomChaseWorld.add(portal);
+  const signCanvas=document.createElement('canvas'); signCanvas.width=512; signCanvas.height=128;
+  const signCtx=signCanvas.getContext('2d');
+  signCtx.fillStyle='#06291d'; signCtx.fillRect(0,0,512,128);
+  signCtx.strokeStyle='#68ffad'; signCtx.lineWidth=10; signCtx.strokeRect(6,6,500,116);
+  signCtx.fillStyle='#aaffd0'; signCtx.font='bold 76px Arial'; signCtx.textAlign='center'; signCtx.textBaseline='middle'; signCtx.fillText('EXIT',256,66);
+  const signTex=new THREE.CanvasTexture(signCanvas); signTex.colorSpace=THREE.SRGBColorSpace;
+  const sign=new THREE.Sprite(new THREE.SpriteMaterial({map:signTex,transparent:true,depthWrite:false}));
+  sign.position.set(0,6.35,16.1); sign.scale.set(4.4,1.1,1); roomChaseWorld.add(sign);
+  const exitLight=new THREE.PointLight(0x35ff98,48,10,2); exitLight.position.set(0,3.2,14.6); roomChaseWorld.add(exitLight);
+
+  // Bed builder. Mattress tops are valid surfaces, but the player must jump onto them.
+  function addBed(x,z,blanketColor=0x4d8fca,bunk=false) {
+    const group=new THREE.Group(); group.position.set(x,0,z); roomChaseWorld.add(group);
+    addBox(4.3,0.56,2.55,0,0.43,0,darkWood,group);
+    for (const sx of [-1.85,1.85]) for (const sz of [-1.0,1.0]) addBox(0.22,0.75,0.22,sx,0.36,sz,woodMat,group);
+    addBox(4.0,0.38,2.32,0,0.86,0,mat(blanketColor),group);
+    addBox(1.15,0.22,1.65,-1.20,1.16,0,mat(0xf2e8d7),group);
+    addBox(2.45,0.12,2.28,0.68,1.115,0,mat(blanketColor===0x4d8fca?0x3569a7:0x9c5c78),group);
+    addBox(4.45,1.45,0.30,0,0.80,-1.25,woodMat,group);
+    if (bunk) {
+      addBox(4.35,0.28,2.5,0,2.75,0,woodMat,group);
+      addBox(4.0,0.30,2.28,0,2.98,0,mat(0xe7d8c2),group);
+      addBox(4.35,0.16,0.18,0,3.20,1.14,woodMat,group);
+      addBox(0.18,2.55,0.18,-1.95,1.55,0.95,woodMat,group);
+      addBox(0.18,2.55,0.18,1.95,1.55,0.95,woodMat,group);
+    }
+    roomChaseSolids.push({x,z,halfX:2.17,halfZ:1.35,top:1.20,kind:'bed'});
+    roomChaseSurfaces.push({x,z,halfX:2.02,halfZ:1.13,top:1.20,kind:'bed'});
+  }
+  addBed(-10.0,-4.4,0x4d8fca,true);
+  addBed(-9.6,6.1,0xc16c87,false);
+  addBed(5.3,-7.0,0x6f9c72,false);
+
+  // A low sofa and a center table are extra jumpable obstacles.
+  addBox(4.4,0.82,1.85,1.4,0.57,7.1,mat(0x557c72));
+  addBox(4.4,0.26,1.85,1.4,1.03,7.1,mat(0x6d9a89));
+  roomChaseSolids.push({x:1.4,z:7.1,halfX:2.30,halfZ:1.02,top:1.16,kind:'sofa'});
+  roomChaseSurfaces.push({x:1.4,z:7.1,halfX:2.12,halfZ:0.90,top:1.16,kind:'sofa'});
+  addBox(2.7,0.32,2.1,0.1,0.88,-0.3,woodMat);
+  for (const x of [-1.0,1.2]) for (const z of [-1.0,0.7]) addBox(0.18,0.82,0.18,0.1+x,0.42,-0.3+z,darkWood);
+  roomChaseSolids.push({x:0.1,z:-0.3,halfX:1.43,halfZ:1.12,top:1.08,kind:'table'});
+  roomChaseSurfaces.push({x:0.1,z:-0.3,halfX:1.28,halfZ:0.96,top:1.08,kind:'table'});
+
+  // Staircase to a small raised landing beside the right wall.
+  const stairMat=mat(0x9b6748);
+  const stairTopMat=mat(0xc38b60);
+  for (let i=0;i<7;i++) {
+    const top=0.42+i*0.40;
+    const z=-7.9+i*1.28;
+    addBox(3.35,top,1.48,10.2,top/2,z,stairMat);
+    addBox(3.20,0.10,1.40,10.2,top-0.04,z,stairTopMat);
+    roomChaseSurfaces.push({x:10.2,z,halfX:1.68,halfZ:0.75,top,kind:'step',step:true});
+  }
+  addBox(5.4,0.48,5.2,10.2,2.88,2.2,woodMat);
+  addBox(5.25,0.12,5.05,10.2,3.17,2.2,stairTopMat);
+  roomChaseSurfaces.push({x:10.2,z:2.2,halfX:2.58,halfZ:2.48,top:3.23,kind:'landing',step:true});
+  // A couple of cardboard boxes make a second route through the room.
+  addBox(1.7,1.25,1.6,-3.9,0.63,10.5,mat(0xb18b5d));
+  addBox(1.35,1.05,1.3,-4.0,1.78,10.5,mat(0xc29b67));
+  roomChaseSolids.push({x:-3.9,z:10.5,halfX:0.95,halfZ:0.90,top:1.28,kind:'box'});
+  roomChaseSurfaces.push({x:-3.9,z:10.5,halfX:0.80,halfZ:0.75,top:1.28,kind:'box'});
+
+  // The pursuer is a separate, animated block character.
+  const enemyRoot=new THREE.Group(); enemyRoot.name='RoomChasePursuer'; roomChaseWorld.add(enemyRoot);
+  const hoodie=mat(0x273044); const pants=mat(0x171e2d); const skin=mat(0x9a8177); const mask=mat(0x10141d);
+  const eyeMat=new THREE.MeshStandardMaterial({color:0xff5555,emissive:0xff1d35,emissiveIntensity:1.35});
+  const part=(w,h,d,x,y,z,material,parent=enemyRoot)=>{
+    const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material); mesh.position.set(x,y,z); mesh.castShadow=true; mesh.receiveShadow=true; parent.add(mesh); return mesh;
+  };
+  part(1.05,1.08,0.55,0,1.38,0,hoodie);
+  part(0.78,0.80,0.72,0,2.34,0.02,skin);
+  part(0.84,0.30,0.76,0,2.11,0.02,mask);
+  part(0.13,0.10,0.04,-0.20,2.34,0.405,eyeMat);
+  part(0.13,0.10,0.04,0.20,2.34,0.405,eyeMat);
+  part(0.78,0.30,0.52,0,0.68,0,pants);
+  const leftArm=new THREE.Group(); leftArm.position.set(-0.66,1.78,0); enemyRoot.add(leftArm); part(0.27,0.88,0.32,0,-0.38,0,hoodie,leftArm);
+  const rightArm=new THREE.Group(); rightArm.position.set(0.66,1.78,0); enemyRoot.add(rightArm); part(0.27,0.88,0.32,0,-0.38,0,hoodie,rightArm);
+  const leftLeg=new THREE.Group(); leftLeg.position.set(-0.28,0.62,0); enemyRoot.add(leftLeg); part(0.34,0.82,0.38,0,-0.40,0,pants,leftLeg);
+  const rightLeg=new THREE.Group(); rightLeg.position.set(0.28,0.62,0); enemyRoot.add(rightLeg); part(0.34,0.82,0.38,0,-0.40,0,pants,rightLeg);
+  // A hovering name plate helps players keep track of the chaser.
+  const tagCanvas=document.createElement('canvas'); tagCanvas.width=384; tagCanvas.height=80;
+  const tctx=tagCanvas.getContext('2d'); tctx.fillStyle='rgba(10,12,20,.82)'; tctx.beginPath(); tctx.roundRect(4,4,376,72,18); tctx.fill();
+  tctx.strokeStyle='#ff7777'; tctx.lineWidth=4; tctx.stroke(); tctx.fillStyle='#fff'; tctx.font='bold 42px Arial'; tctx.textAlign='center'; tctx.textBaseline='middle'; tctx.fillText('THE CHASER',192,42);
+  const tagTex=new THREE.CanvasTexture(tagCanvas); tagTex.colorSpace=THREE.SRGBColorSpace;
+  const tag=new THREE.Sprite(new THREE.SpriteMaterial({map:tagTex,transparent:true,depthWrite:false})); tag.position.set(0,3.8,0); tag.scale.set(2.4,0.5,1); enemyRoot.add(tag);
+  roomChaseChaser={root:enemyRoot,leftArm,rightArm,leftLeg,rightLeg,phase:0,speed:8.2};
+  resetRoomChaseRound(false);
+}
+
+function resetRoomChaseRound(showMessage=false) {
+  if (!roomChaseChaser) return;
+  player.position.set(0,0,-11.3);
+  player.rotation.y=0;
+  roomChaseChaser.root.position.set(0,0,2.4);
+  roomChaseChaser.root.rotation.y=Math.PI;
+  roomChaseChaser.phase=0;
+  roomChaseElapsed=0;
+  verticalSpeed=0; grounded=true; jumpQueued=false; jumpTime=0;
+  cameraYaw=0; cameraPitch=0.19; cameraDistance=5.2;
+  if (showMessage && typeof window.showToast==='function') window.showToast('ابدأ الجري! لف حوالين السراير وانط فوق العوائق عشان توصل لباب الخروج.');
+}
+
+function roomChaseFindSurface(x,z,maxTop=99,minTop=-0.1) {
+  let best=null;
+  for (const surface of roomChaseSurfaces) {
+    if (surface.top>maxTop || surface.top<minTop) continue;
+    if (Math.abs(x-surface.x)<=surface.halfX && Math.abs(z-surface.z)<=surface.halfZ) {
+      if (!best || surface.top>best.top) best=surface;
+    }
+  }
+  return best;
+}
+
+function updateRoomChasePhysics(dt, previousX, previousZ) {
+  // Keep the player inside the room, except for the open exit doorway.
+  player.position.x=THREE.MathUtils.clamp(player.position.x,-15.15,15.15);
+  if (player.position.z < -15.15) player.position.z=-15.15;
+  if (player.position.z > 15.7) player.position.z=15.7;
+  if (Math.abs(player.position.x)>2.25 && player.position.z>14.15) player.position.z=14.15;
+
+  // Beds, sofa, table and boxes block walking at floor level. Jumping clears them.
+  for (const obstacle of roomChaseSolids) {
+    if (Math.abs(player.position.x-obstacle.x)<obstacle.halfX && Math.abs(player.position.z-obstacle.z)<obstacle.halfZ && player.position.y<obstacle.top-0.12) {
+      player.position.x=previousX; player.position.z=previousZ;
+      break;
+    }
+  }
+
+  if (grounded) {
+    const support=roomChaseFindSurface(player.position.x,player.position.z,player.position.y+0.52,Math.max(-0.1,player.position.y-0.02));
+    if (support) {
+      player.position.y=support.top; verticalSpeed=0;
+    } else if (player.position.y>0.03) {
+      grounded=false;
+    } else {
+      player.position.y=0; verticalSpeed=0;
+    }
+  }
+  if (jumpQueued && grounded) {
+    verticalSpeed=8.85; grounded=false; jumpTime=0;
+    window.robloxyPlaySfx?.('jump');
+  }
+  jumpQueued=false;
+  if (!grounded) {
+    const beforeY=player.position.y;
+    jumpTime+=dt; verticalSpeed-=18.3*dt; player.position.y+=verticalSpeed*dt;
+    if (verticalSpeed<=0) {
+      let landing=roomChaseFindSurface(player.position.x,player.position.z,beforeY+0.10,player.position.y-0.08);
+      if (landing && beforeY>=landing.top-0.12 && player.position.y<=landing.top+0.08) {
+        player.position.y=landing.top; verticalSpeed=0; grounded=true;
+      }
+    }
+    if (!grounded && player.position.y<=0) {
+      player.position.y=0; verticalSpeed=0; grounded=true;
+    }
+  }
+}
+
+function updateRoomChase(dt) {
+  if (!roomChaseChaser || activeMap!=='chase') return;
+  roomChaseElapsed+=dt;
+  const enemy=roomChaseChaser;
+  const dx=player.position.x-enemy.root.position.x;
+  const dz=player.position.z-enemy.root.position.z;
+  const distance=Math.hypot(dx,dz);
+  enemy.speed=8.0+Math.min(2.8,roomChaseElapsed*0.055);
+  if (distance>1.05) {
+    const travel=Math.min(distance-1.0,enemy.speed*dt);
+    enemy.root.position.x+=dx/(distance||1)*travel;
+    enemy.root.position.z+=dz/(distance||1)*travel;
+  }
+  enemy.root.position.x=THREE.MathUtils.clamp(enemy.root.position.x,-15.0,15.0);
+  enemy.root.position.z=THREE.MathUtils.clamp(enemy.root.position.z,-15.0,15.0);
+  enemy.root.rotation.y=Math.atan2(dx,dz);
+  enemy.phase+=dt*17.5;
+  const gait=Math.sin(enemy.phase)*0.82;
+  enemy.leftArm.rotation.x=-gait; enemy.rightArm.rotation.x=gait;
+  enemy.leftLeg.rotation.x=gait*0.88; enemy.rightLeg.rotation.x=-gait*0.88;
+  enemy.root.position.y=Math.abs(Math.sin(enemy.phase*2))*0.055;
+
+  const caught=Math.hypot(player.position.x-enemy.root.position.x,player.position.z-enemy.root.position.z)<1.55 && Math.abs(player.position.y-enemy.root.position.y)<1.55;
+  if (caught) {
+    roomChaseCaught++;
+    if (typeof window.showToast==='function') window.showToast('المطارد مسكك! حاول تلف من ناحية السلالم أو تنط فوق السرير.');
+    resetRoomChaseRound(false);
+    return;
+  }
+  if (player.position.z>15.25 && Math.abs(player.position.x)<2.25) {
+    roomChaseEscapes++;
+    if (typeof window.showToast==='function') window.showToast('هربت بنجاح! عدد مرات الهروب: '+roomChaseEscapes);
+    resetRoomChaseRound(false);
+    return;
+  }
+}
+
 function activateRobloxyMap(mapName) {
-  const nextMap = ['walk','parkour','crowd'].includes(mapName) ? mapName : 'walk';
+  const nextMap = ['walk','parkour','crowd','chase'].includes(mapName) ? mapName : 'walk';
   activeMap = nextMap;
   crowdWorld.visible = nextMap === 'crowd';
+  roomChaseWorld.visible = nextMap === 'chase';
   if (nextMap === 'parkour') {
     floor.visible = false;
     if (!parkourCreated) createParkourMap();
@@ -2465,6 +2878,12 @@ function activateRobloxyMap(mapName) {
     if (!crowdMapCreated) createCrowdCityMap();
     player.position.set(0, 0, 0);
     verticalSpeed = 0; grounded = true; jumpQueued = false; cameraYaw = 0; cameraPitch = 0.24; cameraDistance = 11.4;
+  } else if (nextMap === 'chase') {
+    floor.visible = false;
+    parkourWorld.visible = false;
+    if (!roomChaseCreated) createRoomChaseMap();
+    roomChaseWorld.visible = true;
+    resetRoomChaseRound(true);
   } else {
     floor.visible = true;
     parkourWorld.visible = false;
@@ -2569,6 +2988,17 @@ jumpButton.addEventListener('pointerdown', e => {
   requestPlayerJump();
   jumpButton.setPointerCapture?.(e.pointerId);
 });
+const chaseRunButton = document.getElementById('chaseRunButton');
+chaseRunButton.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  if (!document.body.classList.contains('playing') || window.__robloxyMenuOpen) return;
+  keys.add('run');
+  chaseRunButton.setPointerCapture?.(e.pointerId);
+});
+for (const eventName of ['pointerup','pointercancel','lostpointercapture']) {
+  chaseRunButton.addEventListener(eventName, () => keys.delete('run'));
+}
+
 
 // Mouse/touch camera orbit. The camera stays attached to the player at a fixed
 // distance until the player explicitly zooms with the wheel or a two-finger pinch.
@@ -3766,7 +4196,7 @@ function createAIBot(index) {
   };
 }
 function activeRobloxyAICount() {
-  return activeMap === 'crowd' ? ROBLOXY_AI_NAMES.length : 4;
+  return activeMap === 'crowd' ? ROBLOXY_AI_NAMES.length : activeMap === 'chase' ? 0 : 4;
 }
 function createRobloxyAIBots() {
   if (robloxyAIBots.length) return;
@@ -4615,6 +5045,8 @@ function animate() {
     .add(cameraRight.clone().multiplyScalar(sideAmount));
   const inputStrength = Math.min(1, Math.hypot(forwardAmount, sideAmount));
   const moving = inputStrength > 0.06 && moveDirection.lengthSq() > 0.0001;
+  const previousPlayerX = player.position.x;
+  const previousPlayerZ = player.position.z;
 
   if (moving) {
     moveDirection.normalize();
@@ -4647,6 +5079,8 @@ function animate() {
 
   if (activeMap === 'parkour') {
     updateParkourPhysics(dt);
+  } else if (activeMap === 'chase') {
+    updateRoomChasePhysics(dt, previousPlayerX, previousPlayerZ);
   } else {
     if (jumpQueued && grounded) {
       window.robloxyPlaySfx?.('jump');
@@ -4668,6 +5102,7 @@ function animate() {
   }
 
   updateRobloxyAIBots(dt);
+  if (activeMap === 'chase') updateRoomChase(dt);
 
   if (mixer && walkAction && currentGameCharacter === 'classic') {
     if (moving) {
